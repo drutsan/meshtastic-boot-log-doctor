@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meshtastic boot log doctor</title>
+<meta name="description" content="Paste a Meshtastic node's serial boot log and get a plain-language diagnosis of why the LoRa radio did or did not start: RadioLib codes, TCXO and crystal mismatches, SPI wiring, region, brownouts and critical errors. Runs in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <p class="tag" data-i="tag">For Meshtastic nodes · unofficial</p>
+    <h1>Boot log doctor</h1>
+    <p class="sub" data-i="sub">Paste a Meshtastic node's serial boot log. The page explains why the LoRa radio did or did not start. It runs entirely in your browser; nothing is uploaded.</p>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button id="l-en" data-lang="en" aria-pressed="true">EN</button><button id="l-ru" data-lang="ru" aria-pressed="false">RU</button></div>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+  <section>
+    <div class="bar">
+      <label for="log" class="lbl" data-i="logLabel">Serial log</label><span class="sp"></span>
+      <label class="btn file" for="file"><input type="file" id="file" accept=".txt,.log,text/plain"><span data-i="open">Open file</span></label>
+      <button id="clear" class="btn" type="button" data-i="clear">Clear</button>
+    </div>
+    <textarea id="log" spellcheck="false" autocomplete="off" data-ip="ph" placeholder="Paste the log here, or drop a .txt or .log file"></textarea>
+    <div class="samples bar" id="samples"><span data-i="samples">Examples:</span></div>
+    <p class="note" id="snote" data-i="sampleNote">The log shown is a made-up example. Paste your own to replace it.</p>
+  </section>
+  <section aria-live="polite">
+    <p class="kicker" id="kicker"></p>
+    <h2 id="verdict">Paste a boot log to start</h2>
+    <dl id="facts" hidden></dl>
+    <div class="lad" id="ladder" hidden><p data-i="ladder">Radio probes, in the order the firmware tried them</p><ol id="steps"></ol></div>
+    <div id="findings"></div>
+    <div class="copyrow bar" id="copyrow" hidden>
+      <button id="copy" class="btn primary" type="button" data-i="copy">Copy report (English, for GitHub or a forum)</button>
+      <span id="copied" role="status"></span>
+    </div>
+    <textarea id="fallback" readonly hidden aria-label="Report"></textarea>
+  </section>
+</div></main>
+
+<section class="band ref" id="codes"><div class="wrap">
+  <h2 data-i="refH">Error code reference</h2>
+  <input id="q" type="search" data-ip="q" placeholder="Search a code or a word, e.g. -707 or TCXO" aria-label="Search codes">
+  <div class="cols">
+    <div><h3 data-i="rlH">RadioLib result codes</h3><div class="scroll"><table class="stack" id="rl"></table></div></div>
+    <div><h3 data-i="ceH">Meshtastic critical errors</h3><div class="scroll"><table class="stack" id="ce"></table></div></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p data-i="foot1">Unofficial community tool, not affiliated with or endorsed by Meshtastic LLC. Meshtastic® is a registered trademark of Meshtastic LLC.</p>
+  <p data-i="foot2">The rules follow the firmware source (src/mesh/RadioInterface.cpp, src/mesh/SX126xInterface.cpp, mesh.proto) and RadioLib's src/TypeDef.h as of December 2026. A diagnosis is a starting point, not a verdict: check it against your hardware.</p>
+  <p><a href="https://github.com/drutsan/meshtastic-boot-log-doctor" data-i="src">Source code and bug reports on GitHub</a> · <a href="https://meshtastic.org/docs/development/device/error-codes" data-i="docs">Official list of critical error codes</a></p>
+</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
