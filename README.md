@@ -22,4 +22,8 @@ Open an issue with the log. Remove anything private first, such as node IDs or p
 
 It is a static page with no build step: open `index.html`, or serve the folder with any static server. It loads only its own `style.css` and `app.js`, so it also runs under a strict `script-src 'self'` Content Security Policy.
 
+## License
+
+MIT, see [LICENSE](LICENSE).
+
 Unofficial community tool. It is not affiliated with or endorsed by Meshtastic LLC. Meshtastic® is a registered trademark of Meshtastic LLC.
