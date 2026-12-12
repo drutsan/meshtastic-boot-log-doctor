@@ -33,6 +33,7 @@ const UI = {
   foot2: {en: "The rules follow the firmware source (src/mesh/RadioInterface.cpp, src/mesh/SX126xInterface.cpp, mesh.proto) and RadioLib's src/TypeDef.h as of December 2026. A diagnosis is a starting point, not a verdict: check it against your hardware.", ru: 'Правила написаны по исходникам прошивки (src/mesh/RadioInterface.cpp, src/mesh/SX126xInterface.cpp, mesh.proto) и src/TypeDef.h из RadioLib по состоянию на декабрь 2026. Диагноз — отправная точка, а не приговор: сверяйте его со своим железом.'},
   docs: {en: 'Official list of critical error codes', ru: 'Официальный список критических ошибок'},
   src: {en: 'Source code and bug reports on GitHub', ru: 'Исходный код и сообщения об ошибках на GitHub'},
+  plan: {en: 'Choosing hardware? Node planner', ru: 'Выбираете железо? Конструктор узла'},
   empty: {en: 'Paste a boot log to start', ru: 'Вставьте лог загрузки, чтобы начать'},
   allOk: {en: 'The radio is up and nothing looks wrong', ru: 'Радио работает, проблем не видно'},
   means: {en: 'What it means', ru: 'Что это значит'},
